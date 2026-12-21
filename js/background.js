@@ -1,8 +1,12 @@
 // Full-page shader background; each section has its own pattern and they cross-fade on scroll.
-(()=>{
-const cv=document.createElement('canvas');cv.id='bg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-const gl=cv.getContext('webgl');if(!gl)return cv.remove();
-const fs=`precision mediump float;uniform vec2 r,m;uniform float t,s;
+(() => {
+  const cv = document.createElement("canvas");
+  cv.id = "bg";
+  cv.setAttribute("aria-hidden", "true");
+  document.body.prepend(cv);
+  const gl = cv.getContext("webgl");
+  if (!gl) return cv.remove();
+  const fs = `precision mediump float;uniform vec2 r,m;uniform float t,s;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float ln(float v,float w){return 1.-smoothstep(0.,w,abs(fract(v)-.5));}
@@ -20,19 +24,80 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;
  float a=floor(s),c=mix(pat(a,p),pat(a+1.,p),smoothstep(0.,1.,fract(s)));
  c+=.05*exp(-6.*length(p-m*vec2(r.x/r.y,1.)));
  gl_FragColor=vec4(vec3(c*.38),1.);}`;
-const pr=gl.createProgram();
-[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,fs]].forEach(([type,src])=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(pr,o)});
-gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return cv.remove();
-gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const U=k=>gl.getUniformLocation(pr,k),ur=U('r'),um=U('m'),ut=U('t'),us=U('s');
-const secs=[...document.querySelectorAll('main section')];
-let mx=0,my=0,s=0;
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=.5-e.clientY/innerHeight});
-function target(){const mid=innerHeight/2;let v=0;secs.forEach((el,i)=>{const d=(mid-el.getBoundingClientRect().top)/(innerHeight*.5);if(i&&d>0)v=i-1+Math.min(d,1)});return v}
-function draw(ms=0){s+=(target()-s)*.08;gl.uniform2f(um,mx,my);gl.uniform1f(ut,ms/1000);gl.uniform1f(us,s);gl.drawArrays(gl.TRIANGLES,0,3)}
-function size(){cv.width=innerWidth*.8;cv.height=innerHeight*.8;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(ur,cv.width,cv.height);draw()}
-addEventListener('resize',size);size();
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('scroll',()=>{s=target();draw()},{passive:true})}
-else(function loop(ms){draw(ms);requestAnimationFrame(loop)})(0);
+  const pr = gl.createProgram();
+  [
+    [
+      gl.VERTEX_SHADER,
+      "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}",
+    ],
+    [gl.FRAGMENT_SHADER, fs],
+  ].forEach(([type, src]) => {
+    const o = gl.createShader(type);
+    gl.shaderSource(o, src);
+    gl.compileShader(o);
+    gl.attachShader(pr, o);
+  });
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return cv.remove();
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 3, -1, -1, 3]),
+    gl.STATIC_DRAW,
+  );
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = (k) => gl.getUniformLocation(pr, k),
+    ur = U("r"),
+    um = U("m"),
+    ut = U("t"),
+    us = U("s");
+  const secs = [...document.querySelectorAll("main section")];
+  let mx = 0,
+    my = 0,
+    s = 0;
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX / innerWidth - 0.5;
+    my = 0.5 - e.clientY / innerHeight;
+  });
+  function target() {
+    const mid = innerHeight / 2;
+    let v = 0;
+    secs.forEach((el, i) => {
+      const d = (mid - el.getBoundingClientRect().top) / (innerHeight * 0.5);
+      if (i && d > 0) v = i - 1 + Math.min(d, 1);
+    });
+    return v;
+  }
+  function draw(ms = 0) {
+    s += (target() - s) * 0.08;
+    gl.uniform2f(um, mx, my);
+    gl.uniform1f(ut, ms / 1000);
+    gl.uniform1f(us, s);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function size() {
+    cv.width = innerWidth * 0.8;
+    cv.height = innerHeight * 0.8;
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(ur, cv.width, cv.height);
+    draw();
+  }
+  addEventListener("resize", size);
+  size();
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    addEventListener(
+      "scroll",
+      () => {
+        s = target();
+        draw();
+      },
+      { passive: true },
+    );
+  } else
+    (function loop(ms) {
+      draw(ms);
+      requestAnimationFrame(loop);
+    })(0);
 })();

@@ -1,38 +1,314 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RGN | Engineering the Possible</title>
-<meta name="description" content="RGN is an independent engineering and innovation initiative researching science and engineering, building technology and turning ideas into reality.">
-<link rel="icon" href="assets/emblem.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=Orbitron:wght@500;800&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<div id="loader"><img src="assets/emblem.png" alt=""></div>
-<div class="frame" aria-hidden="true"></div><div class="moons" aria-hidden="true"></div>
-<header><a href="#home" class="brand"><img src="assets/emblem.png" alt="">RGN</a>
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav"><i id="pill" aria-hidden="true"></i><a href="#home">Home</a><a href="#about">About</a><a href="#domains">Domains</a><a href="#work">What We Do</a><a href="#vision">Vision</a><a href="#contact">Contact</a></nav><b id="bar" aria-hidden="true"></b></header>
-<main>
-<section id="home" class="hero"><canvas id="scene" aria-hidden="true"></canvas><img class="emblem" src="assets/emblem.png" alt="RGN emblem">
-<div><h1>Engineering<br>the Possible.</h1><p>RGN is an independent engineering and innovation initiative, researching science and engineering, building technology, and turning ideas into reality.</p>
-<a class="btn solid" href="#about">Explore RGN</a> <a class="btn" href="#domains">Our Domains</a></div></section>
-<section id="about"><h2>More than an organization.</h2><p class="lead">Starting with knowledge. Building with technology. Expanding through engineering. Innovating without boundaries.</p>
-<p>We research to understand, learn by building, understand by experimenting, and aim to close the distance between knowing and making.</p>
-<div class="three"><article><h3>Explore</h3><p>Research ideas, study scientific principles and emerging technologies, and question conventional thinking.</p></article><article><h3>Engineer</h3><p>Apply mathematics, science and algorithms to design practical solutions.</p></article><article><h3>Innovate</h3><p>Turn research and experiment into useful knowledge, tools and products.</p></article></div></section>
-<section id="domains"><h2>One vision.<br>Multiple frontiers.</h2><p>Innovation happens where disciplines meet. These are our areas of interest, learning and future development.</p><div id="grid"></div></section>
-<section id="work"><h2>From knowledge to creation.</h2>
-<ul class="rows"><li><h3>Research and exploration</h3><p>Investigating questions in science, mathematics, computing and engineering, and studying how disciplines connect.</p></li><li><h3>Software and digital products</h3><p>Applications, platforms, developer tools and intelligent systems.</p></li><li><h3>Artificial intelligence</h3><p>Research and experiments with models and intelligent software.</p></li><li><h3>Simulation and graphics</h3><p>Computational experiments, modelling, rendering and visualisation.</p></li><li><h3>Education and YouTube</h3><p>Explanations, demonstrations and projects that share what we learn.</p></li></ul>
-<div class="future"><h3>Future frontiers</h3><p>As resources grow, we hope to move into robotics, automation, electronics, embedded systems, physical prototypes and scientific experiments. These are ambitions, not current work.</p></div></section>
-<section id="approach"><h2>Ideas are only the beginning.</h2><ol class="steps"><li><h3>Discover</h3><p>Find questions and problems.</p></li><li><h3>Understand</h3><p>Study the science and mathematics.</p></li><li><h3>Experiment</h3><p>Test concepts and prototype.</p></li><li><h3>Engineer</h3><p>Build working systems.</p></li><li><h3>Innovate</h3><p>Refine them into something useful.</p></li></ol></section>
-<section id="vision" class="center"><h2>The future is built.<br>Not just imagined.</h2><p>We envision a place where curiosity drives discovery, and ideas from different disciplines meet to become technology that matters.</p></section>
-<section id="contact" class="center"><h2>Think beyond.<br>Build what’s next.</h2><p>Explore. Experiment. Engineer. Innovate.</p><a class="btn solid" href="mailto:rgn.works.official@gmail.com">Be part of the journey</a></section>
-</main>
-<footer>
-<div class="fcta glass"><h3>Explore. Experiment. Engineer. Innovate.</h3><a class="btn solid" href="#home">Back to top</a></div>
-<div class="fcols">
-<div><a href="#home" class="brand"><img src="assets/emblem.png" alt="">RGN</a><p>An independent research, engineering and innovation initiative. Peak engineering, boundless innovation.</p></div>
-<div><h4>Navigate</h4><nav><a href="#about">About</a><a href="#domains">Domains</a><a href="#work">What We Do</a><a href="#vision">Vision</a><a href="#contact">Contact</a></nav></div>
-<div class="fdom"><h4>Domains</h4><ul id="flist"></ul></div>
-<div><h4>Connect</h4><p><a href="mailto:rgn.works.official@gmail.com">rgn.works.official@gmail.com</a></p><p><a href="https://www.youtube.com/channel/UCIAyoK1GlqSmgLBmbyxE0JA" target="_blank" rel="noopener noreferrer">YouTube</a></p><p><a href="https://github.com/RGN-Laboratory" target="_blank" rel="noopener noreferrer">GitHub</a></p></div></div>
-<svg class="giant" viewBox="0 0 630 180" aria-hidden="true"><defs><path id="rgn" pathLength="1000" d="M40 160V20H150Q180 20 180 50V70Q180 100 150 100H40M118 100L180 160M400 20H260Q230 20 230 50V130Q230 160 260 160H370Q400 160 400 130V90H325M450 160V20L590 160V20"/></defs>
-<use href="#rgn" class="edge"/><use href="#rgn" class="core"/><use href="#rgn" class="run"/></svg><p>© 2026 RGN</p></footer>
-<div id="soon" hidden><div class="box glass" role="dialog" aria-modal="true" aria-labelledby="soonT"><h3 id="soonT"></h3><p>Coming soon.</p><button class="btn">Close</button></div></div>
-<div id="cur" aria-hidden="true"></div><div id="trail" aria-hidden="true"></div>
-<script src="js/main.js"></script><script src="js/background.js"></script><script src="js/scene.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <title>RGN | Engineering the Possible</title>
+    <meta
+      name="description"
+      content="RGN is an independent engineering and innovation initiative researching science and engineering, building technology and turning ideas into reality."
+    />
+
+    <link rel="icon" href="assets/emblem.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=Orbitron:wght@500;800&family=Rajdhani:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div id="loader">
+      <img src="assets/emblem.png" alt="" />
+    </div>
+
+    <div class="frame" aria-hidden="true"></div>
+    <div class="moons" aria-hidden="true"></div>
+
+    <header>
+      <a href="#home" class="brand">
+        <img src="assets/emblem.png" alt="" />
+        RGN
+      </a>
+
+      <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+
+      <nav id="nav">
+        <i id="pill" aria-hidden="true"></i>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#domains">Domains</a>
+        <a href="#work">What We Do</a>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <b id="bar" aria-hidden="true"></b>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <img class="emblem" src="assets/emblem.png" alt="RGN emblem" />
+
+        <div>
+          <h1>Engineering<br />the Possible.</h1>
+          <p>
+            RGN is an independent engineering and innovation initiative,
+            researching science and engineering, building technology, and
+            turning ideas into reality.
+          </p>
+          <a class="btn solid" href="#about">Explore RGN</a>
+          <a class="btn" href="#domains">Our Domains</a>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>More than an organization.</h2>
+        <p class="lead">
+          Starting with knowledge. Building with technology. Expanding through
+          engineering. Innovating without boundaries.
+        </p>
+        <p>
+          We research to understand, learn by building, understand by
+          experimenting, and aim to close the distance between knowing and
+          making.
+        </p>
+
+        <div class="three">
+          <article>
+            <h3>Explore</h3>
+            <p>
+              Research ideas, study scientific principles and emerging
+              technologies, and question conventional thinking.
+            </p>
+          </article>
+
+          <article>
+            <h3>Engineer</h3>
+            <p>
+              Apply mathematics, science and algorithms to design practical
+              solutions.
+            </p>
+          </article>
+
+          <article>
+            <h3>Innovate</h3>
+            <p>
+              Turn research and experiment into useful knowledge, tools and
+              products.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="domains">
+        <h2>One vision.<br />Multiple frontiers.</h2>
+        <p>
+          Innovation happens where disciplines meet. These are our areas of
+          interest, learning and future development.
+        </p>
+        <div id="grid"></div>
+      </section>
+
+      <section id="work">
+        <h2>From knowledge to creation.</h2>
+
+        <ul class="rows">
+          <li>
+            <h3>Research and exploration</h3>
+            <p>
+              Investigating questions in science, mathematics, computing and
+              engineering, and studying how disciplines connect.
+            </p>
+          </li>
+
+          <li>
+            <h3>Software and digital products</h3>
+            <p>
+              Applications, platforms, developer tools and intelligent systems.
+            </p>
+          </li>
+
+          <li>
+            <h3>Artificial intelligence</h3>
+            <p>
+              Research and experiments with models and intelligent software.
+            </p>
+          </li>
+
+          <li>
+            <h3>Simulation and graphics</h3>
+            <p>
+              Computational experiments, modelling, rendering and visualisation.
+            </p>
+          </li>
+
+          <li>
+            <h3>Education and YouTube</h3>
+            <p>
+              Explanations, demonstrations and projects that share what we
+              learn.
+            </p>
+          </li>
+        </ul>
+
+        <div class="future">
+          <h3>Future frontiers</h3>
+          <p>
+            As resources grow, we hope to move into robotics, automation,
+            electronics, embedded systems, physical prototypes and scientific
+            experiments. These are ambitions, not current work.
+          </p>
+        </div>
+      </section>
+
+      <section id="approach">
+        <h2>Ideas are only the beginning.</h2>
+
+        <ol class="steps">
+          <li>
+            <h3>Discover</h3>
+            <p>Find questions and problems.</p>
+          </li>
+
+          <li>
+            <h3>Understand</h3>
+            <p>Study the science and mathematics.</p>
+          </li>
+
+          <li>
+            <h3>Experiment</h3>
+            <p>Test concepts and prototype.</p>
+          </li>
+
+          <li>
+            <h3>Engineer</h3>
+            <p>Build working systems.</p>
+          </li>
+
+          <li>
+            <h3>Innovate</h3>
+            <p>Refine them into something useful.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="vision" class="center">
+        <h2>The future is built.<br />Not just imagined.</h2>
+        <p>
+          We envision a place where curiosity drives discovery, and ideas from
+          different disciplines meet to become technology that matters.
+        </p>
+      </section>
+
+      <section id="contact" class="center">
+        <h2>Think beyond.<br />Build what's next.</h2>
+        <p>Explore. Experiment. Engineer. Innovate.</p>
+        <a class="btn solid" href="mailto:rgn.works.official@gmail.com"
+          >Be part of the journey</a
+        >
+      </section>
+    </main>
+
+    <footer>
+      <div class="fcta glass">
+        <h3>Explore. Experiment. Engineer. Innovate.</h3>
+        <a class="btn solid" href="#home">Back to top</a>
+      </div>
+
+      <div class="fcols">
+        <div>
+          <a href="#home" class="brand">
+            <img src="assets/emblem.png" alt="" />
+            RGN
+          </a>
+          <p>
+            An independent research, engineering and innovation initiative. Peak
+            engineering, boundless innovation.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigate</h4>
+          <nav>
+            <a href="#about">About</a>
+            <a href="#domains">Domains</a>
+            <a href="#work">What We Do</a>
+            <a href="#vision">Vision</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div class="fdom">
+          <h4>Domains</h4>
+          <ul id="flist"></ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <p>
+            <a href="mailto:rgn.works.official@gmail.com"
+              >rgn.works.official@gmail.com</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://www.youtube.com/channel/UCIAyoK1GlqSmgLBmbyxE0JA"
+              target="_blank"
+              rel="noopener noreferrer"
+              >YouTube</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://github.com/RGN-Laboratory"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <svg class="giant" viewBox="0 0 630 180" aria-hidden="true">
+        <defs>
+          <path
+            id="rgn"
+            pathLength="1000"
+            d="M40 160V20H150Q180 20 180 50V70Q180 100 150 100H40M118 100L180 160M400 20H260Q230 20 230 50V130Q230 160 260 160H370Q400 160 400 130V90H325M450 160V20L590 160V20"
+          />
+        </defs>
+        <use href="#rgn" class="edge" />
+        <use href="#rgn" class="core" />
+        <use href="#rgn" class="run" />
+      </svg>
+
+      <p>&copy; 2026 RGN</p>
+    </footer>
+
+    <div id="soon" hidden>
+      <div
+        class="box glass"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="soonT"
+      >
+        <h3 id="soonT"></h3>
+        <p>Coming soon.</p>
+        <button class="btn">Close</button>
+      </div>
+    </div>
+
+    <div id="cur" aria-hidden="true"></div>
+    <div id="trail" aria-hidden="true"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/scene.js"></script>
+  </body>
+</html>
