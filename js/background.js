@@ -23,7 +23,7 @@ float pat(float k,vec2 p){
 void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;
  float a=floor(s),c=mix(pat(a,p),pat(a+1.,p),smoothstep(0.,1.,fract(s)));
  c+=.05*exp(-6.*length(p-m*vec2(r.x/r.y,1.)));
- gl_FragColor=vec4(vec3(c*.38),1.);}`;
+ gl_FragColor=vec4(vec3(c*.65),1.);}`;
   const pr = gl.createProgram();
   [
     [
