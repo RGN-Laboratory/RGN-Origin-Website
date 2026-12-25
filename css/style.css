@@ -948,3 +948,18 @@ li {
     display: none;
   }
 }
+
+/* smooth scrolling: same glass, without live blur or constant repainting on panels */
+.card, .three article, .future, .fcta { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.card::before, .three article::before, .future::before, .fcta::before { animation: none; --a: 40deg; }
+.card:hover::before, .three article:hover::before, .fcta:hover::before { animation: orbit 2s linear infinite; }
+.card svg { stroke-width: .6; }
+
+/* light glass for the domain cards: one gradient, one border, one highlight */
+.card, .card:hover, .card:focus-visible { background: linear-gradient(160deg, #ffffff1c, #ffffff06 45%, #ffffff10); box-shadow: inset 0 1px 0 #ffffff59; border: 1px solid #ffffff2e; transition: border-color .2s; }
+.card:hover, .card:focus-visible { border-color: #fff; }
+.card::before, .card::after { display: none; }
+.card svg { transition: none; }
+#grid { content-visibility: auto; contain-intrinsic-size: auto 1800px; }
+#cur, #trail { mix-blend-mode: normal; }
+.hero .tag { margin: 1rem 0 0; color: #fff; font: 600 clamp(1.05rem, 2.2vw, 1.5rem) Rajdhani, sans-serif; }

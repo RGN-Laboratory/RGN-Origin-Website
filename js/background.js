@@ -61,11 +61,15 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;
     mx = e.clientX / innerWidth - 0.5;
     my = 0.5 - e.clientY / innerHeight;
   });
+  let tops = [];
+  const measure = () => (tops = secs.map((el) => el.getBoundingClientRect().top + scrollY));
+  new ResizeObserver(measure).observe(document.body);
+  measure();
   function target() {
     const mid = innerHeight / 2;
     let v = 0;
-    secs.forEach((el, i) => {
-      const d = (mid - el.getBoundingClientRect().top) / (innerHeight * 0.5);
+    tops.forEach((top, i) => {
+      const d = (mid - top + scrollY) / (innerHeight * 0.5);
       if (i && d > 0) v = i - 1 + Math.min(d, 1);
     });
     return v;
@@ -78,14 +82,16 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function size() {
-    cv.width = innerWidth * 0.8;
-    cv.height = innerHeight * 0.8;
+    cv.width = innerWidth * 0.5;
+    cv.height = innerHeight * 0.5;
     gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(ur, cv.width, cv.height);
     draw();
   }
   addEventListener("resize", size);
   size();
+  let scrolledAt = -1000;
+  addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) {
     addEventListener(
       "scroll",
@@ -97,7 +103,7 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;
     );
   } else
     (function loop(ms) {
-      draw(ms);
+      if (ms - (loop.last || 0) > 32 && performance.now() - scrolledAt > 150) { loop.last = ms; draw(ms); }
       requestAnimationFrame(loop);
     })(0);
 })();
