@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -7,37 +8,152 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
 
-    <title>RGN | Technology for human well-being</title>
+    <!-- Primary SEO -->
+    <title>
+      RGN Laboratory | Science, Research, Software & Technology Innovation
+    </title>
+
     <meta
       name="description"
-      content="RGN is an independent technology company in the making, using science and engineering to improve human well-being."
+      content="RGN Laboratory is an independent research and technology initiative exploring science, mathematics, software engineering, artificial intelligence, hardware engineering, robotics, computer graphics and innovation to improve human well-being."
     />
 
-    <link rel="icon" href="assets/emblem.png" />
+    <meta name="author" content="RGN Laboratory" />
+    <meta name="application-name" content="RGN Laboratory" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <link rel="canonical" href="https://rgnlabs.in/" />
+    <link rel="icon" type="image/png" href="/assets/emblem.png" />
+    <meta name="theme-color" content="#080808" />
+
+    <!-- Language and geographic context -->
+    <meta http-equiv="content-language" content="en" />
+
+    <!-- Open Graph: social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RGN Laboratory" />
+    <meta
+      property="og:title"
+      content="RGN Laboratory | Science, Research & Technology Innovation"
+    />
+    <meta
+      property="og:description"
+      content="Explore. Experiment. Engineer. Innovate. RGN Laboratory explores science and engineering to develop technology that serves people."
+    />
+    <meta property="og:url" content="https://rgnlabs.in/" />
+    <meta
+      property="og:image"
+      content="https://rgnlabs.in/assets/emblem.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="RGN Laboratory official emblem"
+    />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X sharing -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="RGN Laboratory | Research, Science & Engineering"
+    />
+    <meta
+      name="twitter:description"
+      content="Independent research, science and engineering for human well-being."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rgnlabs.in/assets/emblem.png"
+    />
+
+    <!-- Organization structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://rgnlabs.in/#organization",
+        "name": "RGN Laboratory",
+        "alternateName": [
+          "RGN",
+          "RGN Labs"
+        ],
+        "url": "https://rgnlabs.in/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://rgnlabs.in/assets/emblem.png"
+        },
+        "description": "RGN Laboratory is an independent research and technology initiative exploring science, mathematics, software engineering, artificial intelligence, hardware engineering, robotics and innovation to improve human well-being.",
+        "email": "rgn.works.official@gmail.com",
+        "sameAs": [
+          "https://github.com/RGN-Laboratory",
+          "https://www.youtube.com/channel/UCIAyoK1GlqSmgLBmbyxE0JA"
+        ]
+      }
+    </script>
+
+    <!-- Website structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://rgnlabs.in/#website",
+        "name": "RGN Laboratory",
+        "alternateName": "RGN",
+        "url": "https://rgnlabs.in/",
+        "publisher": {
+          "@id": "https://rgnlabs.in/#organization"
+        },
+        "inLanguage": "en"
+      }
+    </script>
+
+    <!-- Fonts -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=Orbitron:wght@500;800&family=Rajdhani:wght@600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/css/style.css" />
   </head>
 
   <body>
     <div id="loader">
-      <img src="assets/emblem.png" alt="" />
+      <img src="/assets/emblem.png" alt="" />
     </div>
 
     <div class="frame" aria-hidden="true"></div>
     <div class="moons" aria-hidden="true"></div>
 
     <header>
-      <a href="#home" class="brand">
-        <img src="assets/emblem.png" alt="" />
+      <a href="#home" class="brand" aria-label="RGN Laboratory Home">
+        <img src="/assets/emblem.png" alt="" />
         RGN
       </a>
 
-      <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button
+        id="menu"
+        aria-expanded="false"
+        aria-controls="nav"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
 
-      <nav id="nav">
+      <nav id="nav" aria-label="Main navigation">
         <i id="pill" aria-hidden="true"></i>
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -51,68 +167,99 @@
     </header>
 
     <main>
+      <!-- Home -->
       <section id="home" class="hero">
         <canvas id="scene" aria-hidden="true"></canvas>
-        <img class="emblem" src="assets/emblem.png" alt="RGN emblem" />
+
+        <img
+          class="emblem"
+          src="/assets/emblem.png"
+          alt="RGN Laboratory emblem"
+        />
 
         <div>
-          <h2>Technology that<br />serves people.</h2>
-          <p class="tag">Research. Engineer. Innovate. Improve. Repeat.</p>
-          <p>
-            RGN is an independent innovation company. We apply science and
-            engineering to real problems in everyday life.
+          <h1>
+            Technology that<br />
+            serves people.
+          </h1>
+
+          <p class="tag">
+            Explore. Experiment. Engineer. Innovate.
           </p>
+
+          <p>
+            RGN Laboratory is an independent research and technology
+            initiative exploring science, mathematics and engineering
+            to address real-world problems. We work across software,
+            artificial intelligence, computer graphics and broader
+            engineering disciplines, with a long-term vision spanning
+            hardware, robotics and emerging technologies.
+          </p>
+
           <a class="btn solid" href="#about">About RGN</a>
           <a class="btn" href="#domains">Our Domains</a>
         </div>
       </section>
 
+      <!-- About -->
       <section id="about">
         <h2>Progress should improve lives.</h2>
+
         <p class="lead">
           We judge an idea by the difference it can make to people.
         </p>
+
         <p>
-          We research carefully, test what we build, and are open about what
-          works, what does not, and what is still ahead.
+          RGN Laboratory brings together curiosity, scientific
+          thinking and engineering to explore meaningful problems.
+          We research carefully, experiment systematically, test
+          what we build and communicate what works, what does not
+          and what remains to be explored.
         </p>
 
         <div class="three">
           <article>
             <h3>Explore</h3>
             <p>
-              Research ideas, study scientific principles and emerging
-              technologies, and question conventional thinking.
+              Research ideas, study scientific principles,
+              mathematics and emerging technologies, and question
+              conventional thinking.
             </p>
           </article>
 
           <article>
             <h3>Engineer</h3>
             <p>
-              Apply mathematics, science and algorithms to design practical
-              solutions.
+              Apply mathematics, science, algorithms and engineering
+              principles to design and develop practical solutions.
             </p>
           </article>
 
           <article>
             <h3>Innovate</h3>
             <p>
-              Turn research and experiment into useful knowledge, tools and
-              products.
+              Transform research and experimentation into useful
+              knowledge, software, systems, tools and future products.
             </p>
           </article>
         </div>
       </section>
 
+      <!-- Domains -->
       <section id="domains">
         <h2>Where we aim<br />to contribute.</h2>
+
         <p>
-          Twenty-one connected fields that guide our research and long-term
-          development. They set our direction; not all are active yet.
+          Our long-term research and development interests span
+          interconnected fields of science, technology and
+          engineering. These domains guide our direction;
+          not all are active yet.
         </p>
+
         <div id="grid"></div>
       </section>
 
+      <!-- Current activities -->
       <section id="work">
         <h2>How we work today.</h2>
 
@@ -120,112 +267,153 @@
           <li>
             <h3>Research and exploration</h3>
             <p>
-              Investigating questions in science, mathematics, computing and
-              engineering, and studying how disciplines connect.
+              Investigating questions in science, mathematics,
+              computing and engineering, and studying connections
+              between different disciplines.
             </p>
           </li>
 
           <li>
-            <h3>Software and digital products</h3>
+            <h3>Software engineering and digital products</h3>
             <p>
-              Applications, platforms, developer tools and intelligent systems.
+              Exploring application development, software systems,
+              web platforms, developer tools and useful digital products.
             </p>
           </li>
 
           <li>
-            <h3>Artificial intelligence</h3>
+            <h3>Artificial intelligence and machine learning</h3>
             <p>
-              Research and experiments with models and intelligent software.
+              Research and experimentation involving machine learning,
+              deep learning, generative AI, intelligent agents
+              and data-driven systems.
             </p>
           </li>
 
           <li>
-            <h3>Simulation and graphics</h3>
+            <h3>Computer graphics and simulation</h3>
             <p>
-              Computational experiments, modelling, rendering and visualisation.
+              Computational modelling, algorithms, rendering,
+              visualisation, procedural techniques and simulation.
             </p>
           </li>
 
           <li>
-            <h3>Education and YouTube</h3>
+            <h3>Education and knowledge sharing</h3>
             <p>
-              Explanations, demonstrations and projects that share what we
-              learn.
+              Technical explanations, scientific demonstrations,
+              engineering experiments, tutorials and educational
+              content through digital platforms and YouTube.
+            </p>
+          </li>
+
+          <li>
+            <h3>Hardware engineering and robotics</h3>
+            <p>
+              A long-term exploration direction covering electronics,
+              embedded systems, robotics, mechanical engineering
+              and the integration of hardware and software.
             </p>
           </li>
         </ul>
+      </section>
 
-        </section>
-
+      <!-- Approach -->
       <section id="approach">
         <h2>From a human need to a working solution.</h2>
 
         <ol class="steps">
           <li>
             <h3>Discover</h3>
-            <p>Listen for real needs and problems.</p>
+            <p>Listen for real needs and meaningful problems.</p>
           </li>
 
           <li>
             <h3>Understand</h3>
-            <p>Study the science and mathematics.</p>
+            <p>Study the underlying science, mathematics and principles.</p>
           </li>
 
           <li>
             <h3>Experiment</h3>
-            <p>Test concepts and prototype.</p>
+            <p>Explore possibilities, test concepts and develop prototypes.</p>
           </li>
 
           <li>
             <h3>Engineer</h3>
-            <p>Build working systems.</p>
+            <p>Design, develop and validate working systems.</p>
           </li>
 
           <li>
             <h3>Innovate</h3>
-            <p>Improve it with the people who use it.</p>
+            <p>Improve solutions through experimentation and feedback.</p>
           </li>
         </ol>
       </section>
 
+      <!-- Vision -->
       <section id="vision" class="center">
-        <h2>A healthier, more capable<br />world for everyone.</h2>
+        <h2>
+          A healthier, more capable<br />
+          world for everyone.
+        </h2>
+
         <p>
-          We want curiosity and engineering to become technology that is safe,
-          useful and within reach.
+          We envision a world where curiosity, science and
+          engineering create technology that is safe, useful,
+          accessible and within reach.
         </p>
       </section>
 
+      <!-- Contact -->
       <section id="contact" class="center">
-        <h2>Work on problems<br />that matter.</h2>
-        <p>Researchers, builders and partners are welcome to write to us.</p>
-        <a class="btn solid" href="mailto:rgn.works.official@gmail.com"
-          >Get in touch</a
+        <h2>
+          Work on problems<br />
+          that matter.
+        </h2>
+
+        <p>
+          Researchers, engineers, developers, educators,
+          innovators and potential collaborators are welcome
+          to connect with RGN Laboratory.
+        </p>
+
+        <a
+          class="btn solid"
+          href="mailto:rgn.works.official@gmail.com"
         >
+          Get in touch
+        </a>
       </section>
     </main>
 
+    <!-- Footer -->
     <footer>
       <div class="fcta glass">
-        <h3>Research. Engineer. Innovate. Improve. Repeat.</h3>
+        <h3>
+          Explore. Experiment. Engineer. Innovate.
+        </h3>
+
         <a class="btn solid" href="#home">Back to top</a>
       </div>
 
       <div class="fcols">
         <div>
           <a href="#home" class="brand">
-            <img src="assets/emblem.png" alt="" />
+            <img src="/assets/emblem.png" alt="" />
             RGN
           </a>
+
           <p>
-            An independent research and technology company in the making, focused
-            on human well-being.
+            RGN Laboratory is an independent research and
+            technology initiative exploring science and
+            engineering for human well-being.
           </p>
         </div>
 
         <div>
           <h4>Navigate</h4>
-          <nav>
+
+          <nav aria-label="Footer navigation">
             <a href="#about">About</a>
             <a href="#domains">Domains</a>
             <a href="#work">What We Do</a>
@@ -241,31 +429,40 @@
 
         <div>
           <h4>Connect</h4>
+
           <p>
-            <a href="mailto:rgn.works.official@gmail.com"
-              >rgn.works.official@gmail.com</a
-            >
+            <a href="mailto:rgn.works.official@gmail.com">
+              rgn.works.official@gmail.com
+            </a>
           </p>
+
           <p>
             <a
               href="https://www.youtube.com/channel/UCIAyoK1GlqSmgLBmbyxE0JA"
               target="_blank"
               rel="noopener noreferrer"
-              >YouTube</a
             >
+              YouTube
+            </a>
           </p>
+
           <p>
             <a
               href="https://github.com/RGN-Laboratory"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub</a
             >
+              GitHub
+            </a>
           </p>
         </div>
       </div>
 
-      <svg class="giant" viewBox="0 0 630 180" aria-hidden="true">
+      <svg
+        class="giant"
+        viewBox="0 0 630 180"
+        aria-hidden="true"
+      >
         <defs>
           <path
             id="rgn"
@@ -273,14 +470,16 @@
             d="M40 160V20H150Q180 20 180 50V70Q180 100 150 100H40M118 100L180 160M400 20H260Q230 20 230 50V130Q230 160 260 160H370Q400 160 400 130V90H325M450 160V20L590 160V20"
           />
         </defs>
+
         <use href="#rgn" class="edge" />
         <use href="#rgn" class="core" />
         <use href="#rgn" class="run" />
       </svg>
 
-      <p>&copy; 2026 RGN</p>
+      <p>&copy; 2026 RGN Laboratory. All rights reserved.</p>
     </footer>
 
+    <!-- Coming soon dialog -->
     <div id="soon" hidden>
       <div
         class="box glass"
@@ -294,11 +493,13 @@
       </div>
     </div>
 
+    <!-- Cursor effects -->
     <div id="cur" aria-hidden="true"></div>
     <div id="trail" aria-hidden="true"></div>
 
-    <script src="js/main.js"></script>
-    <script src="js/background.js"></script>
-    <script src="js/scene.js"></script>
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/background.js"></script>
+    <script src="/js/scene.js"></script>
   </body>
 </html>
