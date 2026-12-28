@@ -964,25 +964,79 @@ li {
 #cur, #trail { mix-blend-mode: normal; }
 .hero .tag { margin: 1rem 0 0; color: #fff; font: 600 clamp(1.05rem, 2.2vw, 1.5rem) Rajdhani, sans-serif; }
 
-/* Adsterra advertisement */
-.ad-container {
+
+/* ==========================================
+   ADSTERRA ADVERTISEMENT CONTAINERS
+========================================== */
+
+.ad-section {
     width: 100%;
-    max-width: 728px;
-    min-height: 0;
-    margin: 24px auto;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.ad-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #777;
+    text-transform: uppercase;
+}
+
+.ad-slot {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin: 0 auto;
+    max-width: 100%;
     overflow: hidden;
 }
 
-.ad-container iframe {
-    max-width: 100%;
+.ad-300 {
+    width: 300px;
+    min-height: 250px;
 }
 
+.ad-728 {
+    width: 728px;
+    min-height: 90px;
+}
+
+.ad-320 {
+    width: 320px;
+    min-height: 50px;
+}
+
+.ad-native {
+    width: 100%;
+    max-width: 728px;
+    min-height: 100px;
+}
+
+/* Responsive layouts */
+
 @media (max-width: 600px) {
-    .ad-container {
+    .ad-728 {
+        display: none;
+    }
+
+    .ad-300 {
         max-width: 100%;
-        margin: 16px auto;
+    }
+
+    .ad-320 {
+        max-width: 100%;
+    }
+
+    .ad-section {
+        margin: 20px auto;
+        padding: 5px;
     }
 }
