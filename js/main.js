@@ -452,9 +452,15 @@ domainGroups.forEach(({ name, domains }) => {
     icon.loading = "lazy";
     icon.decoding = "async";
 
+    const cardHead = document.createElement("div");
+    cardHead.className = "domain-card-head";
+
     const number = document.createElement("span");
     number.className = "domain-number";
     number.textContent = String(domainNumber).padStart(2, "0");
+    number.setAttribute("aria-hidden", "true");
+
+    cardHead.append(icon, number);
 
     const title = document.createElement("h4");
     title.textContent = domain.name;
@@ -474,7 +480,11 @@ domainGroups.forEach(({ name, domains }) => {
       topics.append(item);
     });
 
-    card.append(icon, number, title, host, description, topics);
+    const visit = document.createElement("span");
+    visit.className = "domain-visit";
+    visit.textContent = "Explore domain";
+
+    card.append(cardHead, title, host, description, topics, visit);
     grid.append(card);
     $("#flist").insertAdjacentHTML(
       "beforeend",
