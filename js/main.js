@@ -1,19 +1,486 @@
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 document.documentElement.classList.add("js");
-const domains = [["Software and Application Development", "Websites, web, mobile and desktop apps, SaaS, APIs and developer tools."], ["Artificial Intelligence and Data Science", "Machine learning, deep learning, generative AI, language models and analytics."], ["Robotics and Automation", "Autonomous systems, industrial automation, drones and intelligent machines."], ["Electronics and Hardware Engineering", "Embedded systems, computer hardware, PCB design, semiconductors and IoT."], ["Mechanical, Electrical and Industrial Engineering", "Mechatronics, manufacturing, electrical and industrial systems."], ["Game Development and Interactive Technologies", "Games, engines, graphics programming, VR, AR and simulation."], ["Movies, Animation and Visual Effects", "Filmmaking, 2D and 3D animation, CGI, VFX, motion graphics and short films."], ["Comics and Digital Art", "Comics, manga, illustration, digital drawing and visual storytelling."], ["Music and Audio Production", "Composition, sound design, audio engineering, podcasts and audiobooks."], ["Science and Technology Research", "Mathematics, physics, chemistry, biology, astronomy and computational science."], ["Research and Publications", "Scientific papers, technical reports, journals and open research."], ["Knowledge and Education", "Tutorials, technical blogs, courses, videos, books and learning resources."], ["Cybersecurity and Cloud Infrastructure", "Security, ethical hacking, cloud, DevOps, networking and distributed systems."], ["Agriculture and Biotechnology", "Smart farming, biotechnology, bioinformatics and agricultural automation."], ["Financial and Business Technologies", "FinTech, quantitative finance, trading research and business intelligence."], ["Aerospace and Space Technologies", "Space science, satellites, aerospace engineering, propulsion and space robotics."], ["Medical and Biomedical Technologies", "Biomedical engineering, medical devices and healthcare software."], ["Energy and Environmental Technologies", "Renewable energy, batteries, storage, climate and environmental engineering."], ["Quantum Technologies", "Quantum computing, algorithms and research."], ["Consumer Products and Technologies", "Consumer electronics, smart devices and product engineering."], ["Community and Innovation", "Open source, developer communities, collaboration and experiments."]];
-// Icons: Lucide (ISC License), https://lucide.dev
-const icons = ["<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M9 13a4.5 4.5 0 0 0 3-4\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M12 13h4\" /> <path d=\"M12 18h6a2 2 0 0 1 2 2v1\" /> <path d=\"M12 8h8\" /> <path d=\"M16 8V5a2 2 0 0 1 2-2\" /> <circle cx=\"16\" cy=\"13\" r=\".5\" /> <circle cx=\"18\" cy=\"3\" r=\".5\" /> <circle cx=\"20\" cy=\"21\" r=\".5\" /> <circle cx=\"20\" cy=\"8\" r=\".5\" />", "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />", "<rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\" /> <rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\" /> <path d=\"M15 2v2\" /> <path d=\"M15 20v2\" /> <path d=\"M2 15h2\" /> <path d=\"M2 9h2\" /> <path d=\"M20 15h2\" /> <path d=\"M20 9h2\" /> <path d=\"M9 2v2\" /> <path d=\"M9 20v2\" />", "<path d=\"M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z\" /> <path d=\"M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z\" /> <path d=\"M12 2v2\" /> <path d=\"M12 22v-2\" /> <path d=\"m17 20.66-1-1.73\" /> <path d=\"M11 10.27 7 3.34\" /> <path d=\"m20.66 17-1.73-1\" /> <path d=\"m3.34 7 1.73 1\" /> <path d=\"M14 12h8\" /> <path d=\"M2 12h2\" /> <path d=\"m20.66 7-1.73 1\" /> <path d=\"m3.34 17 1.73-1\" /> <path d=\"m17 3.34-1 1.73\" /> <path d=\"m11 13.73-4 6.93\" />", "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />", "<path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z\" /> <path d=\"m6.2 5.3 3.1 3.9\" /> <path d=\"m12.4 3.4 3.1 4\" /> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\" />", "<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" />", "<path d=\"M2 10v3\" /> <path d=\"M6 6v11\" /> <path d=\"M10 3v18\" /> <path d=\"M14 8v7\" /> <path d=\"M18 5v13\" /> <path d=\"M22 10v3\" />", "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z\" /> <path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z\" />", "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "<path d=\"M7 20h10\" /> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\" /> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\" /> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\" />", "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\" /> <path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\" /> <path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />", "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\" /> <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\" />", "<circle cx=\"12\" cy=\"12\" r=\"3\" /> <circle cx=\"19\" cy=\"5\" r=\"2\" /> <circle cx=\"5\" cy=\"19\" r=\"2\" /> <path d=\"M10.4 21.9a10 10 0 0 0 9.941-15.416\" /> <path d=\"M13.5 2.1a10 10 0 0 0-9.841 15.416\" />", "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />", "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />"];
-domains.forEach(([name, text], i) => {
-  const b = document.createElement("button");
-  b.className = "card";
-  b.dataset.soon = name;
-  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg><span>${String(i + 1).padStart(2, "0")}</span><h3>${name}</h3><p>${text}</p>`;
-  $("#grid").append(b);
-  $("#flist").insertAdjacentHTML(
-    "beforeend",
-    `<li><a href="#domains">${name}</a></li>`,
-  );
+const domainGroups = [
+  {
+    name: "Software and digital infrastructure",
+    domains: [
+      {
+        slug: "app",
+        name: "Applications",
+        description:
+          "Central platform for applications developed by RGN Laboratory.",
+        topics: [
+          "Web applications",
+          "Desktop software",
+          "Mobile applications",
+          "Scientific calculators and utilities",
+          "Interactive tools and visualizers",
+          "Application releases and updates",
+        ],
+      },
+      {
+        slug: "api",
+        name: "APIs and Backend Services",
+        description: "Backend infrastructure and programmable interfaces.",
+        topics: [
+          "REST APIs and GraphQL",
+          "Authentication and authorization",
+          "API documentation",
+          "Webhooks and integrations",
+          "Backend services and microservices",
+          "API testing and developer endpoints",
+        ],
+      },
+      {
+        slug: "cloud",
+        name: "Cloud and Infrastructure",
+        description:
+          "Computing infrastructure, deployment and distributed systems.",
+        topics: [
+          "Cloud computing",
+          "DevOps and CI/CD",
+          "Containers and Kubernetes",
+          "Distributed systems",
+          "Virtualization",
+          "Server infrastructure and monitoring",
+          "Storage and infrastructure automation",
+        ],
+      },
+      {
+        slug: "cyber",
+        name: "Cybersecurity",
+        description:
+          "Cybersecurity research, defensive technologies and security engineering.",
+        topics: [
+          "Network and application security",
+          "Ethical hacking and penetration testing",
+          "Cryptography",
+          "Digital forensics",
+          "Malware analysis and threat intelligence",
+          "Security auditing",
+          "Privacy and data protection",
+        ],
+      },
+      {
+        slug: "dev",
+        name: "Software Development",
+        description:
+          "Programming, software engineering and developer productivity.",
+        topics: [
+          "C, C++, Java, Python and JavaScript",
+          "Frontend and backend development",
+          "Software architecture and design patterns",
+          "Compilers and programming languages",
+          "Operating systems and systems programming",
+          "Developer tools and libraries",
+          "Open-source software projects",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Computing and engineering technologies",
+    domains: [
+      {
+        slug: "ai",
+        name: "Artificial Intelligence",
+        description:
+          "Machine learning, intelligent systems and computational intelligence.",
+        topics: [
+          "Machine learning and deep learning",
+          "Generative AI and large language models",
+          "Computer vision and NLP",
+          "Reinforcement learning",
+          "AI agents and autonomous software",
+          "MLOps and model deployment",
+          "Data science and predictive analytics",
+        ],
+      },
+      {
+        slug: "robotics",
+        name: "Robotics and Automation",
+        description:
+          "Intelligent machines, autonomous systems and automation technologies.",
+        topics: [
+          "Industrial and service robotics",
+          "Robot kinematics and dynamics",
+          "Autonomous navigation and SLAM",
+          "Drones and unmanned systems",
+          "Robot operating systems (ROS)",
+          "Computer vision for robotics",
+          "Robotic control and simulation",
+        ],
+      },
+      {
+        slug: "engineering",
+        name: "Engineering Systems",
+        description:
+          "Engineering design, analysis, manufacturing and physical systems.",
+        topics: [
+          "Mechanical engineering",
+          "Electrical engineering",
+          "Industrial engineering",
+          "Mechatronics",
+          "Manufacturing and production",
+          "CAD, CAE and engineering simulation",
+          "Thermodynamics and fluid mechanics",
+          "Control systems and power engineering",
+        ],
+      },
+      {
+        slug: "hardware",
+        name: "Electronics and Hardware",
+        description:
+          "Electronic systems, computing hardware and embedded technologies.",
+        topics: [
+          "Digital and analog electronics",
+          "Embedded systems and microcontrollers",
+          "PCB design and prototyping",
+          "Computer architecture and processors",
+          "FPGA and hardware description languages",
+          "Semiconductor technology",
+          "Sensors and IoT devices",
+          "Electronic instrumentation",
+        ],
+      },
+      {
+        slug: "graphics",
+        name: "Computer Graphics and Visualization",
+        description: "Graphics programming and interactive visual computing.",
+        topics: [
+          "OpenGL, Vulkan and DirectX",
+          "Real-time rendering",
+          "Ray tracing and path tracing",
+          "3D modelling and visualization",
+          "Animation systems and physics engines",
+          "Virtual and augmented reality",
+          "Scientific visualization",
+          "GPU computing and shaders",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Products and creative technologies",
+    domains: [
+      {
+        slug: "store",
+        name: "Store",
+        description:
+          "A marketplace for RGN Laboratory products and resources.",
+        topics: [
+          "Software products and licenses",
+          "Digital downloads",
+          "Educational resources and e-books",
+          "Engineering and electronics products",
+          "Creative assets and digital resources",
+          "Product information and purchasing",
+        ],
+      },
+      {
+        slug: "studios",
+        name: "RGN Studios",
+        description:
+          "Creative production, visual storytelling and digital media.",
+        topics: [
+          "2D and 3D animation",
+          "Film and short-film production",
+          "CGI and visual effects",
+          "Motion graphics",
+          "3D modelling and rendering",
+          "Digital cinematography",
+          "Creative storytelling and production",
+        ],
+      },
+      {
+        slug: "games",
+        name: "Game Development",
+        description:
+          "Game technology, interactive entertainment and game engineering.",
+        topics: [
+          "PC and mobile games",
+          "Game engines and frameworks",
+          "Gameplay programming",
+          "Game physics and AI",
+          "Multiplayer and networking",
+          "Level design and procedural generation",
+          "Interactive simulations",
+        ],
+      },
+      {
+        slug: "comics",
+        name: "Comics and Digital Art",
+        description:
+          "Illustration, comics and visual storytelling.",
+        topics: [
+          "Original comics and manga",
+          "Character design",
+          "Digital illustration",
+          "Concept art",
+          "Storyboarding",
+          "Graphic novels",
+          "Visual narratives",
+        ],
+      },
+      {
+        slug: "audio",
+        name: "Music and Audio",
+        description:
+          "Music production, sound engineering and audio technologies.",
+        topics: [
+          "Original music composition",
+          "Music production and mastering",
+          "Sound design and effects",
+          "Digital audio processing",
+          "Podcasts and audiobooks",
+          "Audio programming and synthesis",
+          "Speech and voice technologies",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Science and advanced research",
+    domains: [
+      {
+        slug: "science",
+        name: "Fundamental and Applied Sciences",
+        description:
+          "Scientific knowledge, experimentation and computational science.",
+        topics: [
+          "Mathematics and applied mathematics",
+          "Physics and astrophysics",
+          "Chemistry and chemical science",
+          "Biology and life sciences",
+          "Astronomy and planetary science",
+          "Scientific computing",
+          "Experimental science",
+          "Computational modelling",
+        ],
+      },
+      {
+        slug: "biotech",
+        name: "Biotechnology and Bioinformatics",
+        description: "Biological engineering and biotechnology research.",
+        topics: [
+          "Molecular biology and genetics",
+          "Genetic engineering",
+          "Bioinformatics",
+          "Computational biology",
+          "Synthetic biology",
+          "Microbiology",
+          "Agricultural biotechnology",
+          "Bioprocess engineering",
+        ],
+      },
+      {
+        slug: "quantum",
+        name: "Quantum Technologies",
+        description:
+          "Quantum information science and emerging quantum systems.",
+        topics: [
+          "Quantum computing",
+          "Quantum algorithms",
+          "Quantum information theory",
+          "Quantum cryptography",
+          "Quantum simulation",
+          "Quantum communication",
+          "Quantum hardware and control",
+        ],
+      },
+      {
+        slug: "space",
+        name: "Aerospace and Space Technology",
+        description:
+          "Space exploration, aerospace engineering and satellite systems.",
+        topics: [
+          "Aerospace engineering",
+          "Orbital mechanics",
+          "Satellite technology",
+          "Spacecraft systems",
+          "Rocket propulsion",
+          "Space robotics",
+          "Remote sensing",
+          "Space science and astronomy applications",
+        ],
+      },
+      {
+        slug: "research",
+        name: "Research and Publications",
+        description:
+          "Original research, experimentation and scientific contributions.",
+        topics: [
+          "Research projects and investigations",
+          "Scientific papers and preprints",
+          "Technical reports",
+          "Experimental results and datasets",
+          "Research prototypes",
+          "Literature reviews",
+          "Research collaborations",
+          "Reproducible experiments",
+        ],
+      },
+    ],
+  },
+  {
+    name: "Education, business and financial technologies",
+    domains: [
+      {
+        slug: "learn",
+        name: "Learning and Education",
+        description:
+          "General education and structured learning resources.",
+        topics: [
+          "Mathematics, science and engineering lessons",
+          "Programming tutorials",
+          "Computer science education",
+          "Courses and learning paths",
+          "Technical articles and educational videos",
+          "E-books and study materials",
+          "Practical exercises and demonstrations",
+        ],
+      },
+      {
+        slug: "community",
+        name: "Community and Collaboration",
+        description:
+          "A place for developers, researchers, learners and contributors.",
+        topics: [
+          "Open-source collaboration",
+          "Developer and research communities",
+          "Discussions and knowledge sharing",
+          "Technical events and workshops",
+          "Hackathons and competitions",
+          "Community projects",
+          "Contributor programmes",
+        ],
+      },
+      {
+        slug: "business",
+        name: "Business and Innovation",
+        description:
+          "Business technology, entrepreneurship and organizational innovation.",
+        topics: [
+          "Business intelligence",
+          "Enterprise software",
+          "Business automation",
+          "Startup development",
+          "Product and project management",
+          "Operations and supply-chain technology",
+          "Business analytics and strategy",
+          "Digital transformation",
+        ],
+      },
+      {
+        slug: "finance",
+        name: "Finance and Financial Technology",
+        description:
+          "Financial computing, FinTech and quantitative financial engineering.",
+        topics: [
+          "Quantitative and computational finance",
+          "Algorithmic trading",
+          "High-frequency trading (HFT)",
+          "Low-latency C++ systems",
+          "Financial modelling and derivatives",
+          "Portfolio optimization and risk analytics",
+          "Market microstructure",
+          "Investment and banking technology",
+          "Financial machine learning",
+          "Payment systems and blockchain finance",
+        ],
+      },
+      {
+        slug: "agri",
+        name: "Agriculture and Agricultural Technology",
+        description:
+          "Modern agriculture, farming innovation and agricultural engineering.",
+        topics: [
+          "Precision and smart agriculture",
+          "Agricultural automation and robotics",
+          "Soil and crop monitoring",
+          "Irrigation technologies",
+          "Greenhouse and hydroponic systems",
+          "Agricultural drones",
+          "Farm management software",
+          "Agricultural data analytics",
+          "Sustainable farming",
+        ],
+      },
+      {
+        slug: "exams",
+        name: "Competitive Examination Preparation",
+        description:
+          "Structured preparation for academic, professional and government examinations.",
+        topics: [
+          "JEE and NEET",
+          "UPSC and State PSC examinations",
+          "TNPSC",
+          "SSC and Banking examinations",
+          "Railway examinations",
+          "GATE and ESE",
+          "Defence examinations: NDA, CDS and AFCAT",
+          "CUET and other entrance examinations",
+          "GRE, GMAT, IELTS and SAT",
+          "Mock tests, question banks and previous-year papers",
+          "Practice exercises, solutions and performance tracking",
+        ],
+      },
+    ],
+  },
+];
+
+const grid = $("#grid");
+let domainNumber = 0;
+domainGroups.forEach(({ name, domains }) => {
+  const heading = document.createElement("h3");
+  heading.className = "domain-group-title";
+  heading.textContent = name;
+  grid.append(heading);
+
+  domains.forEach((domain) => {
+    domainNumber += 1;
+    const url = `https://${domain.slug}.rgnlabs.in`;
+    const card = document.createElement("a");
+    card.className = "card";
+    card.href = url;
+
+    const icon = document.createElement("img");
+    icon.className = "domain-icon";
+    icon.src = `/assets/domains/${domain.slug}.png`;
+    icon.alt = "";
+    icon.loading = "lazy";
+    icon.decoding = "async";
+
+    const number = document.createElement("span");
+    number.className = "domain-number";
+    number.textContent = String(domainNumber).padStart(2, "0");
+
+    const title = document.createElement("h4");
+    title.textContent = domain.name;
+
+    const host = document.createElement("span");
+    host.className = "domain-host";
+    host.textContent = `${domain.slug}.rgnlabs.in`;
+
+    const description = document.createElement("p");
+    description.textContent = domain.description;
+
+    const topics = document.createElement("ul");
+    topics.className = "domain-topics";
+    domain.topics.forEach((topic) => {
+      const item = document.createElement("li");
+      item.textContent = topic;
+      topics.append(item);
+    });
+
+    card.append(icon, number, title, host, description, topics);
+    grid.append(card);
+    $("#flist").insertAdjacentHTML(
+      "beforeend",
+      `<li><a href="${url}">${domain.name}</a></li>`,
+    );
+  });
 });
 const menu = $("#menu"),
   nav = $("#nav");
@@ -115,27 +582,3 @@ $$(".card,.fcta,.future,.three article").forEach((el) =>
     el.style.setProperty("--y", e.clientY - b.top + "px");
   }),
 );
-// "Coming soon" pop-up: a plain overlay, so the custom cursor stays on top of it
-const soon = $("#soon"),
-  behind = $$("header,main,footer");
-let opener;
-function setSoon(open) {
-  soon.hidden = !open;
-  behind.forEach((el) => (el.inert = open));
-  (open ? soon.querySelector("button") : opener)?.focus({
-    preventScroll: true,
-  });
-}
-$$("[data-soon]").forEach((b) =>
-  b.addEventListener("click", () => {
-    opener = b;
-    $("#soonT").textContent = b.dataset.soon;
-    setSoon(true);
-  }),
-);
-soon.addEventListener("click", (e) => {
-  if (e.target === soon || e.target.closest("button")) setSoon(false);
-});
-addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !soon.hidden) setSoon(false);
-});
