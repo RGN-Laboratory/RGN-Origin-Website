@@ -11,19 +11,19 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float ln(float v,float w){return 1.-smoothstep(0.,w,abs(fract(v)-.5));}
 float stars(vec2 p){float c=0.;for(int i=0;i<3;i++){float z=fract(float(i)/3.+t*.06);vec2 q=p*mix(18.,2.,z)+float(i)*7.3;vec2 id=floor(q),f=fract(q)-.5;
- c+=step(.82,h(id))*(1.-smoothstep(0.,.07,length(f)))*z*(1.-z)*4.;}return c;}
+ c+=step(.78,h(id))*(1.-smoothstep(0.,.09,length(f)))*z*(1.-z)*4.8;}return c;}
 float pat(float k,vec2 p){
  if(k<.5)return stars(p)*.5;
- if(k<1.5){float v=n(p*2.+t*.08)+.5*n(p*4.-t*.05);return ln(v*7.,.07)*.6;}
- if(k<2.5){vec2 q=p*9.+vec2(0,t*.25);float g=max(ln(q.x+.5,.025),ln(q.y+.5,.025));vec2 id=floor(q);return g*.3+step(.93,h(id))*(.5+.5*sin(t*2.+h(id)*30.))*.3;}
- if(k<3.5){float c=0.;for(int i=0;i<7;i++){float f=float(i);float y=sin(p.x*3.+t*.6+f*.55)*.18+sin(p.x*7.-t*.4+f)*.05+(f-3.)*.07;c+=1.-smoothstep(0.,.004,abs(p.y-y));}return c*.5;}
- if(k<4.5){vec2 q=vec2(p.x*3.,p.y*26.);float id=floor(q.y);float x=fract(q.x*.6-t*(.15+h(vec2(id))*.4)+h(vec2(id,2.)));return pow(x,14.)*(1.-smoothstep(.02,.12,abs(fract(q.y)-.5)))*.9;}
- if(k<5.5){float d=length(p),a=atan(p.y,p.x);return ln(d*9.-t*.3,.04)*(.35+.3*sin(a*4.+t*.5))+ln(a*3.8197+t*.1,.008)*.15;}
- return stars(p*.7)*.9;}
-void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;
+ if(k<1.5){float v=n(p*2.+t*.08)+.5*n(p*4.-t*.05);return ln(v*7.,.07)*.9;}
+ if(k<2.5){vec2 q=p*9.+vec2(0,t*.25);float g=max(ln(q.x+.5,.025),ln(q.y+.5,.025));vec2 id=floor(q);return g*.55+step(.9,h(id))*(.5+.5*sin(t*3.+h(id)*30.))*.5;}
+ if(k<3.5){float c=0.;for(int i=0;i<7;i++){float f=float(i);float y=sin(p.x*3.+t*.6+f*.55)*.18+sin(p.x*7.-t*.4+f)*.05+(f-3.)*.07;c+=1.-smoothstep(0.,.006,abs(p.y-y));}return c*.72;}
+ if(k<4.5){vec2 q=vec2(p.x*3.,p.y*26.);float id=floor(q.y);float x=fract(q.x*.6-t*(.15+h(vec2(id))*.4)+h(vec2(id,2.)));return pow(x,14.)*(1.-smoothstep(.02,.12,abs(fract(q.y)-.5)))*1.1;}
+ if(k<5.5){float d=length(p),a=atan(p.y,p.x);return ln(d*9.-t*.3,.055)*(.5+.4*sin(a*4.+t*.5))+ln(a*3.8197+t*.1,.01)*.25;}
+ return stars(p*.7)*1.15;}
+void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.08;
  float a=floor(s),c=mix(pat(a,p),pat(a+1.,p),smoothstep(0.,1.,fract(s)));
- c+=.05*exp(-6.*length(p-m*vec2(r.x/r.y,1.)));
- gl_FragColor=vec4(vec3(c*.6),1.);}`;
+ c+=.12*exp(-4.*length(p-m*vec2(r.x/r.y,1.)));
+ gl_FragColor=vec4(c*.78,c*1.04,c*1.32,1.);}`;
   const pr = gl.createProgram();
   [
     [
