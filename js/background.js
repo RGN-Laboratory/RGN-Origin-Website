@@ -26,7 +26,7 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.08;
  gl_FragColor = vec4(
     c * 2.8 + 0.15,
     c * 1.0 + 0.15,
-    c * 1.2 + 0.15,
+    c * 2.2 + 0.15,
     1.0
 );`;
   const pr = gl.createProgram();
