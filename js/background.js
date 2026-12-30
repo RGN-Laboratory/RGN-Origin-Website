@@ -1,4 +1,4 @@
-// Full-page shader background; each section has its own pattern and they cross-fade on scroll.
+// Full-page shader background; each section uses a single pattern at a time.
 (() => {
   const cv = document.createElement("canvas");
   cv.id = "bg";
@@ -21,9 +21,9 @@ float pat(float k,vec2 p){
  if(k<5.5){float d=length(p),a=atan(p.y,p.x);return ln(d*9.-t*.3,.055)*(.5+.4*sin(a*4.+t*.5))+ln(a*3.8197+t*.1,.01)*.25;}
  return stars(p*.7)*1.15;}
 void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.08;
- float a=floor(s),c=mix(pat(a,p),pat(a+1.,p),smoothstep(0.,1.,fract(s)));
+ float c=pat(floor(s),p);
  c+=.12*exp(-4.*length(p-m*vec2(r.x/r.y,1.)));
- float glow=sqrt(1.-exp(-c*.6));
+ float glow=sqrt(1.-exp(-c*.6))*.55;
  gl_FragColor = vec4(
     glow * 0.72,
     glow * 0.87,
@@ -89,10 +89,10 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.08;
       const d = (mid - top + scrollY) / (innerHeight * 0.5);
       if (i && d > 0) v = i - 1 + Math.min(d, 1);
     });
-    return v;
+    return Math.round(v);
   }
   function draw(ms = 0) {
-    s += (target() - s) * 0.08;
+    s = target();
     gl.uniform2f(um, mx, my);
     gl.uniform1f(ut, ms / 1000);
     gl.uniform1f(us, s);
