@@ -589,6 +589,17 @@ footer h4 {
     sans-serif;
   margin-bottom: 0.8rem;
 }
+footer .legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ffffff1f;
+  font-size: 0.9rem;
+}
+footer .legal-footer a:hover {
+  color: #fff;
+}
 footer .fcols nav {
   display: flex;
   flex-direction: column;
